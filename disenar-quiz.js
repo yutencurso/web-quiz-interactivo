@@ -48,22 +48,22 @@ function anadirParticipante(nombre) {
     container.appendChild(nuevo);
 }
 function obtenerDatos() {
-  const preguntas = obtenerPreguntas()
-  const participantes = obtenerParticipantes()
-  const nombre = document.getElementById('nombre-proyecto').value
-  const datosQuiz = {
+    const preguntas = obtenerPreguntas()
+    const participantes = obtenerParticipantes()
+    const nombre = document.getElementById('nombre-proyecto').value
+    const datosQuiz = {
         titulo: nombre,
         preguntas: preguntas,
         participantes: participantes
-  };
-  const jsonString = JSON.stringify(datosQuiz, null, 2);
-  const blob = new Blob([jsonString], { type: "application/octet-" });
-  const enlace = document.createElement("a");
-  enlace.href = URL.createObjectURL(blob);
-  enlace.download = nombre + " data.dquiz"
-  enlace.click();
-  URL.revokeObjectURL(enlace.href)
-  return jsonString
+    };
+    const jsonString = JSON.stringify(datosQuiz, null, 2);
+    const blob = new Blob([jsonString], { type: "application/octet-" });
+    const enlace = document.createElement("a");
+    enlace.href = URL.createObjectURL(blob);
+    enlace.download = nombre + " data.dquiz"
+    enlace.click();
+    URL.revokeObjectURL(enlace.href)
+    return jsonString
 }
 function obtenerPreguntas() {
     let preguntasData = {};
