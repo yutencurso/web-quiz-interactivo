@@ -67,9 +67,6 @@ function obtenerDatos() {
 }
 function obtenerPreguntas() {
     let preguntasData = {};
-    
-    // Suponiendo que sabes cuántas preguntas hay, o puedes usar un contador
-    // Si se crean dinámicamente, es mejor buscar por clase, pero usando tu estructura de IDs:
     let i = 1;
     
     while (document.getElementById(`pregunta${i}`)) {
@@ -90,16 +87,11 @@ function obtenerPreguntas() {
     return preguntasData;
 }
 function obtenerParticipantes() {
-    let participantesData = {}; // Inicializamos como objeto JSON vacío
+    let participantesData = {};
     const contenedor = document.getElementById('participantes');
     const elementos = contenedor.children;
-    
-    // Recorremos los elementos hijos que agregaste dinámicamente
     for (let i = 0; i < elementos.length; i++) {
         let numeroParticipante = i + 1;
-        
-        // Creamos la clave dinámica ("participante1", "participante2"...)
-        // .innerText extrae el nombre visible del elemento
         participantesData[`participante${numeroParticipante}`] = elementos[i].innerText.trim();
     }
     
