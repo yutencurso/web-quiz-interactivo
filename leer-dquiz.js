@@ -41,6 +41,7 @@ function comprobar() {
         if (pregunta === respuesta) {
             getElementById("pregunta-" + orden + "-retro").innerHTML = "Bien hecho"
             getElementById("pregunta-" + orden + "-retro").style.color = "green"
+            correctas++;
         } else {
             getElementById("pregunta-" + orden + "-retro").innerHTML = "Mal"
             getElementById("pregunta-" + orden + "-retro").style.color = "red"
