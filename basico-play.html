@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html>
 <head>
 <title>quizer</title>
@@ -7,11 +8,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 </head>
 <body>
-    <section class="header">
+    <a href="index.html">Volver al inicio</a>
+    <section id="subir-archivo">
+        <p>Sube un archivo .dquiz para empezar</p>
         <input id="archivo" type="file" accept=".dquiz">
-        <button onclick="obtenerArchivo()">Cargar</button>
     </section>
-    <section id="output"></section>
+    <div id="output"></div>
     <script src="leer-dquiz.js"></script>
 </body>
 </html>

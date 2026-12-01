@@ -5,27 +5,26 @@ var numeroPreguntas = 0;
 var correctas;
 var participante;
 
-function obtenerArchivo() {
-    const input = document.getElementById('archivo');
-    const file = input.files[0];
-    const reader = new FileReader();
-    reader.onload = function (e) {
-        const contenido = e.target.result;
-        const datosQuiz = JSON.parse(contenido);
-        InputJSON = datosQuiz;
-        cargarPreguntas()
-        document.getElementById("output").innerHTML = ResultHTML
-    }
-}
+document.getElementById('archivo').addEventListener('change', async (event) => {
+    const archivo = event.target.files[0];
+    if (!archivo) return;
+    const texto = await archivo.text();
+    const datosQuiz = JSON.parse(texto);
+    InputJSON = datosQuiz;
+    cargarPreguntas()
+    document.getElementById("output").innerHTML = ResultHTML
+    document.getElementById("subir-archivo").style.display = "none"
+});
 function cargarPreguntas() {
-    InputJSON.preguntas.forEach((pregunta, orden) => {
+    const preguntasArray = Object.values(InputJSON.preguntas || {});
+    preguntasArray.forEach((pregunta, orden) => {
         respuestas[orden + 1] = pregunta.opciones[pregunta.correcta];
         numeroPreguntas++;
         ResultHTML += `
         <div class="pregunta">
             <h1>${pregunta.titulo}</h1>
             <select id="pregunta-${orden + 1}">
-                <option value=""></option>
+                <option value="" selected>Selecciona una opción</option>
                 <option value="${pregunta.opciones.A}">${pregunta.opciones.A}</option>
                 <option value="${pregunta.opciones.B}">${pregunta.opciones.B}</option>
                 <option value="${pregunta.opciones.C}">${pregunta.opciones.C}</option>
@@ -38,16 +37,18 @@ function cargarPreguntas() {
     ResultHTML += `<button onclick="comprobar()">Comprobar</button>`
 }
 function comprobar() {
-    respuestas.forEach((respuesta, ordenR) => {
+    const respArray = Object.values(respuestas || {});
+    respArray.forEach((respuesta, ordenR) => {
         const orden = ordenR + 1;
-        const pregunta = getElementById("pregunta-" + orden).innerHTML
+        const idpre = "pregunta-" + orden
+        const pregunta = document.getElementById(idpre).value
         if (pregunta === respuesta) {
-            getElementById("pregunta-" + orden + "-retro").innerHTML = "Bien hecho"
-            getElementById("pregunta-" + orden + "-retro").style.color = "green"
+            document.getElementById("pregunta-" + orden + "-retro").innerHTML = "¡Bien hecho!"
+            document.getElementById("pregunta-" + orden + "-retro").style.color = "green"
             correctas++;
         } else {
-            getElementById("pregunta-" + orden + "-retro").innerHTML = "Mal"
-            getElementById("pregunta-" + orden + "-retro").style.color = "red"
+            document.getElementById("pregunta-" + orden + "-retro").innerHTML = "Mal"
+            document.getElementById("pregunta-" + orden + "-retro").style.color = "red"
         }
     });
 }
