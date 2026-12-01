@@ -3,6 +3,8 @@ var InputJSON;
 var respuestas = {};
 var numeroPreguntas = 0;
 var correctas;
+var participante;
+
 function obtenerArchivo() {
     const input = document.getElementById('archivo');
     const file = input.files[0];
@@ -12,6 +14,7 @@ function obtenerArchivo() {
         const datosQuiz = JSON.parse(contenido);
         InputJSON = datosQuiz;
         cargarPreguntas()
+        document.getElementById("output").innerHTML = ResultHTML
     }
 }
 function cargarPreguntas() {
@@ -32,7 +35,7 @@ function cargarPreguntas() {
         </div>
         `
     });
-    ResultHTML += `<button onclick="comprobar()>Comprobar</button>`
+    ResultHTML += `<button onclick="comprobar()">Comprobar</button>`
 }
 function comprobar() {
     respuestas.forEach((respuesta, ordenR) => {
