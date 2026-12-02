@@ -63,7 +63,7 @@ if (urlParams.has('quiz')) {
     const valor = urlParams.get('quiz');
     const datos = leerDatos(valor)
     const json = JSON.stringify(datos)
-    if (json.error === "ID no encontrado") {
+    if (json.error) {
         docuement.getElementById("output").innerHTML = "<h1>No se ha localizado el quiz</h1>"
     }
     InputJSON = json
