@@ -55,10 +55,8 @@ function comprobar() {
     });
 }
 
-const queryString = window.location.search;
-const urlParams = new URLSearchParams(queryString);
-
-if (urlParams.has('quiz')) {
+const params = new URLSearchParams(window.location.search);
+if (params.has('quiz')) {
     console.log("Se ha detectado un quiz online")
     const valor = urlParams.get('quiz');
     const datos = leerDatos(valor)
