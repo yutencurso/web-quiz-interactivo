@@ -45,8 +45,8 @@ async function eliminarDatos(id) {
     });
 
     const datos = await respuesta.json();
-    if (datos.error) return "Error: no se ha podido localizar ese quiz, o ya ha sido eliminado"
-    return "¡Eliminado! gracias por ayudar a mantener nuestros servidores libres de quizes antiguos"
+    if (datos.error) document.getElementById("process").innerText = "Error: no se ha podido localizar ese quiz, o ya ha sido eliminado"
+    document.getElementById("process").innerText = "¡Eliminado! gracias por ayudar a mantener nuestros servidores libres de quizes antiguos"
 }
 
 async function leerDatos(id) {
