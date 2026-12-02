@@ -1,4 +1,3 @@
-import "quiz-online-basico.js";
 var ResultHTML = "";
 var InputJSON;
 var respuestas = {};
