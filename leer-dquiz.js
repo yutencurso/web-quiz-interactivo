@@ -68,3 +68,10 @@ if (params.has('quiz')) {
     document.getElementById("output").innerHTML = ResultHTML
     document.getElementById("subir-archivo").style.display = "none"
 }
+
+async function leerDatos(id) {
+    const respuesta = await fetch(`https://script.google.com/macros/s/AKfycby0yE7SwHqdLhK-YMjCI_pV_w7tlwzsWI4DJTFLfULRX4ItVRrCmTxNdf4apN3UF-2tRw/exec?id=${id}`);
+    const datos = await respuesta.json();
+
+    return datos;
+}
