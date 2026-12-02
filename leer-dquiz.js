@@ -54,25 +54,29 @@ function comprobar() {
     });
 }
 
-const params = new URLSearchParams(window.location.search);
-if (params.has('quiz')) {
-    document.getElementById("output").innerHTML = "<h1>Se ha localizado un quiz online, espera...</h1>"
-    const valor = params.get('quiz');
-    const datos = leerDatos(valor)
-    const json = datos
-    if (json.error) {
-        docuement.getElementById("output").innerHTML = "<h1>No se ha localizado el quiz</h1>"
-    }
-    InputJSON = json
-    cargarPreguntas()
-    document.getElementById("output").innerHTML = ResultHTML
-    document.getElementById("subir-archivo").style.display = "none"
-}
-
 async function leerDatos(id) {
     const respuesta = await fetch(`https://script.google.com/macros/s/AKfycby0yE7SwHqdLhK-YMjCI_pV_w7tlwzsWI4DJTFLfULRX4ItVRrCmTxNdf4apN3UF-2tRw/exec?id=${id}`);
     const datos = await respuesta.json();
-    console.log(datos)
+    const resultado = datos.contenido;
 
-    return datos;
+    return resultado;
 }
+
+async function iniciarQuiz() {
+  const params = new URLSearchParams(window.location.search);
+  
+  if (params.has('quiz')) {
+    document.getElementById("output").innerHTML = "<h1>Se ha localizado un quiz online, espera...</h1>";
+    const valor = params.get('quiz');
+    const datos = await leerDatos(valor);
+    if (!datos) {
+      document.getElementById("output").innerHTML = "<h1>Error: No se encontró el quiz en la base de datos.</h1>";
+      return;
+    }
+    InputJSON = datos;
+    cargarPreguntas();
+    document.getElementById("output").innerHTML = ResultHTML;
+    document.getElementById("subir-archivo").style.display = "none";
+  }
+}
+iniciarQuiz();
