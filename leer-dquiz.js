@@ -56,12 +56,11 @@ function comprobar() {
 }
 
 const queryString = window.location.search;
-
 const urlParams = new URLSearchParams(queryString);
 
-if (urlParams.has('q')) {
+if (urlParams.has('quiz')) {
     console.log("Se ha detectado un quiz online")
-    const valor = urlParams.get('q');
+    const valor = urlParams.get('quiz');
     const datos = leerDatos(valor)
     const json = JSON.stringify(datos)
     if (json.error === "ID no encontrado") {
