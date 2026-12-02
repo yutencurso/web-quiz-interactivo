@@ -59,7 +59,7 @@ if (params.has('quiz')) {
     document.getElementById("output").innerHTML = "<h1>Se ha localizado un quiz online, espera...</h1>"
     const valor = params.get('quiz');
     const datos = leerDatos(valor)
-    const json = JSON.stringify(datos)
+    const json = datos
     if (json.error) {
         docuement.getElementById("output").innerHTML = "<h1>No se ha localizado el quiz</h1>"
     }
