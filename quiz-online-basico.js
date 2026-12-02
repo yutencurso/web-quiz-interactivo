@@ -27,7 +27,7 @@ async function guardarDatos(quizJson) {
 
     const datos = await respuesta.json();
     document.getElementById("process").innerText = "¡Listo! no olvides eliminar el link una vez usado, para evitar sobrecargar nuestros servidores."
-    document.getElementById("resultado").value = `https://yutencurso.github.io/web-quiz-interactivo/basico-play.html?q=${id}`
+    document.getElementById("resultado").value = `https://yutencurso.github.io/web-quiz-interactivo/basico-play.html?quiz=${id}`
 }
 
 async function eliminarDatos(id) {
