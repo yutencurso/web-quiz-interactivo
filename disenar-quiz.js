@@ -51,8 +51,16 @@ function obtenerDatos() {
     const preguntas = obtenerPreguntas()
     const participantes = obtenerParticipantes()
     const nombre = document.getElementById('nombre-proyecto').value
+    let dynamicId = "";
+    const caracteres = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    
+    for (let i = 0; i < 5; i++) {
+        const indiceAleatorio = Math.floor(Math.random() * caracteres.length);
+        dynamicId += caracteres.charAt(indiceAleatorio);
+    }
     const datosQuiz = {
         titulo: nombre,
+        id: dynamicId,
         preguntas: preguntas,
         participantes: participantes
     };

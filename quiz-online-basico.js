@@ -1,35 +1,57 @@
-const URL_API = "https://script.google.com/macros/s/AKfycbww5cM4urmF6NJfqYsS85Z4offPkVrDgPZ22ZixoDV3YC0cINZ-xsb3hl8eyPnKWFemPg/exec";
+const URL_API = "https://script.google.com/macros/s/AKfycby0yE7SwHqdLhK-YMjCI_pV_w7tlwzsWI4DJTFLfULRX4ItVRrCmTxNdf4apN3UF-2tRw/exec";
 
-async function guardarDatos() {
-    const id = document.getElementById("inputId").value;
+document.getElementById('archivoUp').addEventListener('change', async (event) => {
+    const archivo = event.target.files[0];
+    if (!archivo) return;
+    const texto = await archivo.text();
+    const datosQuiz = JSON.parse(texto);
+    guardarDatos(datosQuiz)
+});
 
-    const paquete = {
+async function guardarDatos(quizJson) {
+    const id = quizJson.id
+    const quizData = quizJson
+
+    const quizOnline = {
     id: id,
-    json: {
-        producto: "Teclado Mecánico",
-        precio: 85,
-        stock: true
-    }
+    json: quizData
     };
 
-    document.getElementById("resultado").innerText = "Guardando...";
+    document.getElementById("process").innerText = "Procesando... Por favor, no cierre la web";
 
     const respuesta = await fetch(URL_API, {
     method: "POST",
     headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify(paquete)
+    body: JSON.stringify(quizOnline)
     });
 
     const datos = await respuesta.json();
-    document.getElementById("resultado").innerText = JSON.stringify(datos, null, 2);
+    document.getElementById("process").innerText = "¡Listo! no olvides eliminar el link una vez usado, para evitar sobrecargar nuestros servidores."
+    document.getElementById("resultado").value = `https://yutencurso.github.io/web-quiz-interactivo/basico-play.html?q=${id}`
 }
 
-async function leerDatos() {
-    const id = document.getElementById("buscarId").value;
-    document.getElementById("resultado").innerText = "Buscando...";
+async function eliminarDatos(id) {
+    const quizOnline = {
+    id: id,
+    accion: "eliminar",
+    };
 
+    document.getElementById("process").innerText = "Procesando... Por favor, no cierre la web";
+
+    const respuesta = await fetch(URL_API, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(quizOnline)
+    });
+
+    const datos = await respuesta.json();
+    if (datos.error) return "Error: no se ha podido localizar ese quiz, o ya ha sido eliminado"
+    return "¡Eliminado! gracias por ayudar a mantener nuestros servidores libres de quizes antiguos"
+}
+
+async function leerDatos(id) {
     const respuesta = await fetch(`${URL_API}?id=${id}`);
     const datos = await respuesta.json();
 
-    document.getElementById("resultado").innerText = JSON.stringify(datos, null, 2);
+    return datos;
 }

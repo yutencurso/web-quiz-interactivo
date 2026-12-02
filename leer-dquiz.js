@@ -1,3 +1,4 @@
+import "quiz-online-basico.js";
 var ResultHTML = "";
 var InputJSON;
 var respuestas = {};
@@ -17,12 +18,13 @@ document.getElementById('archivo').addEventListener('change', async (event) => {
 });
 function cargarPreguntas() {
     const preguntasArray = Object.values(InputJSON.preguntas || {});
+    ResultHTML = `<h1>${InputJSON.titulo}</h1>`;
     preguntasArray.forEach((pregunta, orden) => {
         respuestas[orden + 1] = pregunta.opciones[pregunta.correcta];
         numeroPreguntas++;
         ResultHTML += `
         <div class="pregunta">
-            <h1>${pregunta.titulo}</h1>
+            <h2>${pregunta.titulo}</h2>
             <select id="pregunta-${orden + 1}">
                 <option value="" selected>Selecciona una opción</option>
                 <option value="${pregunta.opciones.A}">${pregunta.opciones.A}</option>
@@ -51,4 +53,22 @@ function comprobar() {
             document.getElementById("pregunta-" + orden + "-retro").style.color = "red"
         }
     });
+}
+
+const queryString = window.location.search;
+
+const urlParams = new URLSearchParams(queryString);
+
+if (urlParams.has('q')) {
+    console.log("Se ha detectado un quiz online")
+    const valor = urlParams.get('q');
+    const datos = leerDatos(valor)
+    const json = JSON.stringify(datos)
+    if (json.error === "ID no encontrado") {
+        docuement.getElementById("output").innerHTML = "<h1>No se ha localizado el quiz</h1>"
+    }
+    InputJSON = json
+    cargarPreguntas()
+    document.getElementById("output").innerHTML = ResultHTML
+    document.getElementById("subir-archivo").style.display = "none"
 }
