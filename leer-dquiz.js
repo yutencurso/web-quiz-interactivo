@@ -56,6 +56,7 @@ function comprobar() {
 }
 
 const params = new URLSearchParams(window.location.search);
+if (params) console.log("Se han detectado parámetros en la URL")
 if (params.has('quiz')) {
     console.log("Se ha detectado un quiz online")
     const valor = urlParams.get('quiz');
