@@ -6,13 +6,15 @@
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <link rel="stylesheet" href="index.css">
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
 </head>
 <body>
     <div class="cartelFlotante">
-      <p onclick="irA('paso1')">1. Nombre del proyecto</p>
-      <p onclick="irA('paso2')">2. Preguntas</p>
-      <p onclick="irA('paso3')">3. Participantes</p>
-      <p onclick="irA('paso4')">4. Preparar y descargar</p>
+        <p onclick="window.location.href = 'index.html'"><i class="bi bi-arrow-left-circle"></i> Volver</p>
+        <p onclick="irA('paso1')">1. Nombre del proyecto</p>
+        <p onclick="irA('paso2')">2. Preguntas</p>
+        <p onclick="irA('paso3')">3. Participantes</p>
+        <p onclick="irA('paso4')">4. Preparar y descargar</p>
     </div>
     <div id="paso1">
         <h1>Elijamos un nombre para el proyecto</h1>
@@ -59,6 +61,9 @@
         <p>Tén en cuenta que debes haber hecho los pasos anteriores</p>
         <button onclick="obtenerDatos()">Preparar y descargar</button>
         <a href="index.html">Volver al inicio</a>
+        <p>Este archivo lo tendrás que mandar a quien quieres que haga el quiz y tendrá que importarlo en esta web</p>
+        <p>Si quieres crear un enlace, pulsa y sube el archivo</p>
+        <a href="subir.html">Ir a "Generar enlace"</a>
     </div>
     <script src="disenar-quiz.js"></script>
     <script>

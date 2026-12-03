@@ -64,6 +64,10 @@ a:hover, button:hover{
     color: #00a6ff;
     background-color: #00a6ff1a;
 }
+a:active, button:active{
+    color: #00a6ff;
+    background-color: #00a6ff1a;
+}
 input{
     border: 2px solid #00a6ff;
     color: black;
@@ -94,4 +98,5 @@ select{
     color: white;
     padding-left: 5px;
     padding-right: 5px;
+    cursor: pointer;
 }
