@@ -1,12 +1,10 @@
 body {
-    font-family: 'Open Sans';
     display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
     flex-direction: column;
-    margin: 0;
-    overflow-x: none;
+    min-height: 100vh;
+    font-family: 'Open Sans';
+    align-items: center;
+    margin: auto;
 }
 .inicio {
     height: 100vh;
@@ -91,7 +89,7 @@ select{
 }
 .cartelFlotante{
     border-radius: 5px;
-    position: absolute;
+    position: fixed;
     left: 10px;
     top: 10px;
     background-color: #00a6ff;
