@@ -3,6 +3,7 @@ var InputJSON;
 var respuestas = {};
 var numeroPreguntas = 0;
 var correctas;
+var perticipante;
 
 document.getElementById('archivo').addEventListener('change', async (event) => {
     const archivo = event.target.files[0];
@@ -64,37 +65,29 @@ async function leerDatos(id) {
 function justificante() {
     const partiArray = Object.values(InputJSON.participantes || {});
     partiArray.forEach((participante, ordenP) => {
-        emailjs.init('TU_PUBLIC_KEY');
-
-        const enviarCorreoPersonalizado = async () => {
-        // 1. Define tus datos personalizados (las claves deben coincidir con la plantilla)
-        const datosPersonalizados = {
-            email_destino: 'cliente@ejemplo.com',
-            usuario: 'Carlos Mendoza',
-            numero_orden: 'ORD-9842',
-            cliente: {
-            direccion: 'Av. Reforma 123'
-            },
-            productos: [
-            { nombre: 'Teclado Mecánico', precio: 85 },
-            { nombre: 'Ratón Inalámbrico', precio: 40 }
-            ],
-            total_compra: 125
-        };
-
-        // 2. Envía el correo con emailjs.send
-        try {
-            const respuesta = await emailjs.send(
-            'TU_SERVICE_ID',
-            'TU_TEMPLATE_ID',
-            datosPersonalizados
-            );
-            console.log('Correo enviado con éxito:', respuesta.status, respuesta.text);
-        } catch (error) {
-            console.error('Error al enviar el correo:', error);
-        }
-        };
+        
     });
+    emailjs.init('TU_PUBLIC_KEY');
+
+    const enviarCorreoPersonalizado = async () => {
+    // 1. Define tus datos personalizados (las claves deben coincidir con la plantilla)
+    const datosPersonalizados = {
+        user: participante,
+        nota: nota
+    };
+
+    // 2. Envía el correo con emailjs.send
+    try {
+        const respuesta = await emailjs.send(
+        'TU_SERVICE_ID',
+        'TU_TEMPLATE_ID',
+        datosPersonalizados
+        );
+        console.log('Correo enviado con éxito:', respuesta.status, respuesta.text);
+    } catch (error) {
+        console.error('Error al enviar el correo:', error);
+    }
+    };
 }
 
 async function iniciarQuiz() {
