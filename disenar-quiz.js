@@ -1,5 +1,4 @@
 var preguntas = {};
-var participantes = {};
 function crearPregunta() {
     const container = document.getElementById('preguntas');
     var preguntasActuales = container.children.length;
@@ -31,25 +30,8 @@ function crearPregunta() {
         nueva.style = "border: 1px solid black; border-radius: 5px; margin: 10px;";
     container.appendChild(nueva);
 }
-function anadirParticipante(nombre) {
-    const container = document.getElementById('participantes');
-    document.getElementById('participante-nuevo').value = ''
-    var participantesActuales = container.children.length;
-    participantesActuales++;
-    container.addEventListener("click", (e) => {
-        const elementoLi = e.target.closest('li');
-        if (elementoLi) {
-            elementoLi.remove();
-        }
-    })
-    const nuevo = document.createElement('li');
-    nuevo.style.cursor = "pointer";
-    nuevo.innerHTML = nombre;
-    container.appendChild(nuevo);
-}
 function obtenerDatos() {
     const preguntas = obtenerPreguntas()
-    const participantes = obtenerParticipantes()
     const nombre = document.getElementById('nombre-proyecto').value
     let dynamicId = "";
     const caracteres = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
@@ -62,7 +44,7 @@ function obtenerDatos() {
         titulo: nombre,
         id: dynamicId,
         preguntas: preguntas,
-        participantes: participantes
+        email: document.getElementById('email').value,
     };
     const jsonString = JSON.stringify(datosQuiz, null, 2);
     const blob = new Blob([jsonString], { type: "application/octet-" });
@@ -89,20 +71,8 @@ function obtenerPreguntas() {
             correcta: document.getElementById(`pregunta-${i}correcta`).value
         };
         preguntasData[`pregunta${i}`] = pregunta;
-        i++; // Pasa a la siguiente pregunta
+        i++;
     }
     console.log(preguntasData);
     return preguntasData;
-}
-function obtenerParticipantes() {
-    let participantesData = {};
-    const contenedor = document.getElementById('participantes');
-    const elementos = contenedor.children;
-    for (let i = 0; i < elementos.length; i++) {
-        let numeroParticipante = i + 1;
-        participantesData[`participante${numeroParticipante}`] = elementos[i].innerText.trim();
-    }
-    
-    console.log(participantesData);
-    return participantesData;
 }
