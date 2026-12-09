@@ -80,6 +80,7 @@ async function justificante() {
         datosPersonalizados
         );
         console.log('Correo enviado con éxito:', respuesta.status, respuesta.text);
+        alert("Se ha enviado tu nota al creador del quiz")
     } catch (error) {
         console.error('Error al enviar el correo:', error);
     }
