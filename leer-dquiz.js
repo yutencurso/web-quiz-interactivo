@@ -35,9 +35,14 @@ function cargarPreguntas() {
         </div>
         `
     });
-    ResultHTML += `<button onclick="comprobar()">Comprobar</button>`
+    ResultHTML += `<button onclick="comprobar()">Comprobar y enviar</button>`
 }
 function comprobar() {
+    const participantest = document.getElementById("nombre").value;
+    if (participantest === "") {
+        alert("No has puesto tu nombre")
+        return
+    }
     const respArray = Object.values(respuestas || {});
     respArray.forEach((respuesta, ordenR) => {
         const orden = ordenR + 1;
@@ -65,6 +70,13 @@ async function leerDatos(id) {
 
 async function justificante() {
     const participante = document.getElementById("nombre").value;
+    if (participante === "") {
+        alert("No has puesto tu nombre")
+        return
+    }
+    document.getElementById("output").style.opacity = "0.8"
+    document.getElementById("output").inert = "true"
+    
     const note = (correctas / numeroPreguntas) * 10;
     emailjs.init('FzDx5a4_9Q4NsPKj0');
 
@@ -81,8 +93,13 @@ async function justificante() {
         );
         console.log('Correo enviado con éxito:', respuesta.status, respuesta.text);
         alert("Se ha enviado tu nota al creador del quiz")
+        document.getElementById("output").style.opacity = "1"
+        document.getElementById("output").inert = "false"
     } catch (error) {
         console.error('Error al enviar el correo:', error);
+        alert("No se ha enviado la nota al creador del quiz por un error")
+        document.getElementById("output").style.opacity = "1"
+        document.getElementById("output").inert = "false"
     }
 }
 
